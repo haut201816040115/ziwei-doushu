@@ -1,0 +1,1019 @@
+/* Apple.com editorial rhythm × Ouranic.ai monochrome minimalism */
+
+.root {
+  --c-bg: #ffffff;
+  --c-band: #f5f5f7;
+  --c-surface: #ffffff;
+  --c-alt: #f5f5f7;
+  --c-nav: rgba(255, 255, 255, 0.78);
+  --c-ink: #1d1d1f;
+  --c-ink-2: #424245;
+  --c-muted: #6e6e73;
+  --c-subtle: #8e8e93;
+  --c-line: rgba(0, 0, 0, 0.08);
+  --c-line-strong: rgba(0, 0, 0, 0.14);
+  --c-inv-bg: #1d1d1f;
+  --c-inv-fg: #ffffff;
+  --c-lu: #1e7a46;
+  --c-quan: #1f5cb8;
+  --c-ke: #9a6e14;
+  --c-ji: #b53429;
+  --c-shadow-hero: 0 18px 50px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+
+  min-height: 100dvh;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding-bottom: env(safe-area-inset-bottom);
+  transition: background 0.28s ease, color 0.28s ease;
+}
+
+.root[data-appearance='dark'] {
+  --c-bg: #000000;
+  --c-band: #111113;
+  --c-surface: #111113;
+  --c-alt: #1a1a1d;
+  --c-nav: rgba(0, 0, 0, 0.76);
+  --c-ink: #f5f5f7;
+  --c-ink-2: #d1d1d6;
+  --c-muted: #a1a1a6;
+  --c-subtle: #6e6e73;
+  --c-line: rgba(255, 255, 255, 0.1);
+  --c-line-strong: rgba(255, 255, 255, 0.18);
+  --c-inv-bg: #f5f5f7;
+  --c-inv-fg: #000000;
+  --c-lu: #5cd08d;
+  --c-quan: #70aaff;
+  --c-ke: #ecc86c;
+  --c-ji: #ff8276;
+  --c-shadow-hero: 0 24px 64px rgba(0, 0, 0, 0.65);
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(24px, env(safe-area-inset-left));
+  padding-right: max(24px, env(safe-area-inset-right));
+}
+
+/* ─── Sticky translucent Apple navbar + scroll hairline ─── */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--c-nav);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid var(--c-line);
+  padding-top: env(safe-area-inset-top);
+}
+
+.scrollProgress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1.5px;
+  background: var(--c-ink);
+  transform-origin: 0% 50%;
+  opacity: 0.7;
+}
+
+.navInner {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--c-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.navLink {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--c-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.16s ease;
+}
+
+.navLink:hover {
+  color: var(--c-ink);
+}
+
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navPill {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--c-ink);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 11px;
+  border-radius: 9999px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.16s ease;
+}
+
+.navPill:hover {
+  background: var(--c-line);
+}
+
+/* ─── Alternating full-bleed Apple bands ─── */
+.bandLight {
+  background: var(--c-bg);
+  padding: 84px 0;
+}
+
+.bandSoft {
+  background: var(--c-band);
+  padding: 84px 0;
+}
+
+.heroBand {
+  background: var(--c-bg);
+  padding: 76px 0 68px;
+}
+
+.heroInner {
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  margin-bottom: 16px;
+}
+
+.heroH1 {
+  font-size: clamp(40px, 6.2vw, 72px);
+  font-weight: 700;
+  letter-spacing: -0.042em;
+  line-height: 1.03;
+  color: var(--c-ink);
+  margin: 0 0 20px;
+}
+
+.heroLead {
+  font-size: clamp(17px, 2.2vw, 21px);
+  font-weight: 400;
+  line-height: 1.48;
+  letter-spacing: -0.015em;
+  color: var(--c-muted);
+  margin: 0 auto 44px;
+  max-width: 600px;
+}
+
+/* ─── Floating Ouranic-style cast bar ─── */
+.castBar {
+  max-width: 920px;
+  margin: 0 auto;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line-strong);
+  border-radius: 22px;
+  box-shadow: var(--c-shadow-hero);
+  padding: 12px 12px 12px 24px;
+}
+
+.castGrid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr 0.8fr 1.15fr auto;
+  align-items: center;
+}
+
+.field {
+  padding: 4px 16px;
+  border-right: 1px solid var(--c-line);
+  text-align: left;
+  min-width: 0;
+}
+
+.field:first-child {
+  padding-left: 0;
+}
+
+.field:nth-child(4) {
+  border-right: 0;
+}
+
+.fieldLabel {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--c-subtle);
+  margin-bottom: 2px;
+}
+
+.fieldInput,
+.fieldSelect {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--c-ink);
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  font-family: inherit;
+  outline: none;
+  padding: 2px 0;
+  color-scheme: light dark;
+}
+
+.fieldSelect option {
+  background: var(--c-surface);
+  color: var(--c-ink);
+}
+
+.castBtn {
+  appearance: none;
+  border: 0;
+  background: var(--c-inv-bg);
+  color: var(--c-inv-fg);
+  border-radius: 9999px;
+  height: 46px;
+  padding: 0 26px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.14s ease, opacity 0.16s ease;
+}
+
+.castBtn:hover:not(:disabled) {
+  opacity: 0.86;
+}
+
+.castBtn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.castBtn:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.refineToggleRow {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  font-size: 12.5px;
+  color: var(--c-muted);
+}
+
+.refineBtn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--c-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 4px 8px;
+  transition: color 0.15s ease;
+}
+
+.refineBtn:hover {
+  color: var(--c-ink);
+}
+
+.refineDrawer {
+  max-width: 920px;
+  margin: 12px auto 0;
+  padding: 16px 22px;
+  border-top: 1px solid var(--c-line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px 24px;
+  font-size: 12.5px;
+  color: var(--c-muted);
+  overflow: hidden;
+}
+
+.checkLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.miniSelect {
+  border: 1px solid var(--c-line-strong);
+  border-radius: 8px;
+  padding: 3px 8px;
+  background: var(--c-surface);
+  color: var(--c-ink);
+  font-size: 12px;
+}
+
+.errorNote {
+  max-width: 700px;
+  margin: 20px auto 0;
+  color: var(--c-ji);
+  font-size: 13.5px;
+  text-align: center;
+}
+
+/* ─── Band 2: Quiet borderless Apple spec bar ─── */
+.specBand {
+  background: var(--c-band);
+  padding: 36px 0;
+  border-top: 1px solid var(--c-line);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.specRow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.specItem {
+  min-width: 0;
+}
+
+.specKey {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-subtle);
+  margin-bottom: 5px;
+}
+
+.specVal {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--c-ink);
+  line-height: 1.25;
+}
+
+.specSub {
+  font-size: 12px;
+  color: var(--c-muted);
+  margin-top: 2px;
+}
+
+/* ─── Section headings ─── */
+.sectionHead {
+  max-width: 680px;
+  margin-bottom: 48px;
+}
+
+.sectionH2 {
+  font-size: clamp(32px, 4.4vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.036em;
+  line-height: 1.07;
+  color: var(--c-ink);
+  margin: 0 0 12px;
+}
+
+.sectionSub {
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: var(--c-muted);
+  margin: 0;
+}
+
+/* ─── Band 3: Ouranic 12-palace board + borderless inspector ─── */
+.boardLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.7fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(130px, auto));
+  border: 1px solid var(--c-line-strong);
+  border-radius: 18px;
+  background: var(--c-surface);
+  overflow: hidden;
+}
+
+.boardSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  color: var(--c-ink);
+}
+
+.court {
+  grid-column: 2 / 4;
+  grid-row: 2 / 4;
+  border-right: 1px solid var(--c-line);
+  border-bottom: 1px solid var(--c-line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  z-index: 1;
+}
+
+.courtEyebrow {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-subtle);
+  margin-bottom: 6px;
+}
+
+.courtTitle {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--c-ink);
+  margin-bottom: 6px;
+}
+
+.courtSub {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--c-muted);
+}
+
+.courtMeta {
+  font-size: 11px;
+  color: var(--c-subtle);
+  margin-top: 10px;
+}
+
+.cell {
+  appearance: none;
+  border: 0;
+  border-right: 1px solid var(--c-line);
+  border-bottom: 1px solid var(--c-line);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  padding: 15px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+  z-index: 3;
+  min-width: 0;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.cell:hover {
+  background: var(--c-alt);
+}
+
+.cell[data-role='trine'],
+.cell[data-role='opp'] {
+  background: var(--c-alt);
+}
+
+.cell[data-role='home'] {
+  background: var(--c-inv-bg);
+  color: var(--c-inv-fg);
+}
+
+.cell[data-role='muted'] .cellStarName {
+  color: var(--c-subtle);
+  font-weight: 500;
+}
+
+.cellStars {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cellStarLine {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cellStarName {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.siHuaDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.auxMarker {
+  font-size: 10px;
+  color: var(--c-subtle);
+  margin-top: 2px;
+}
+
+.cellEmpty {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--c-subtle);
+}
+
+.cell[data-role='home'] .cellEmpty {
+  color: var(--c-inv-fg);
+  opacity: 0.65;
+}
+
+.cellFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.cellPalace {
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cellBranch {
+  font-size: 11px;
+  opacity: 0.52;
+  white-space: nowrap;
+}
+
+/* ─── Borderless editorial inspector ─── */
+.inspector {
+  position: sticky;
+  top: 76px;
+}
+
+.insEyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-subtle);
+  margin-bottom: 6px;
+}
+
+.insTitle {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.032em;
+  line-height: 1.08;
+  margin: 0 0 8px;
+}
+
+.insSub {
+  font-size: 13.5px;
+  color: var(--c-muted);
+  margin: 0 0 18px;
+  line-height: 1.5;
+}
+
+.insGeometry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--c-line);
+  border-bottom: 1px solid var(--c-line);
+  font-size: 12px;
+  color: var(--c-muted);
+  margin-bottom: 20px;
+}
+
+.geoBtn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--c-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--c-line-strong);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.geoBtn:hover {
+  text-decoration-color: var(--c-ink);
+}
+
+.insGroupTitle {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-subtle);
+  margin: 22px 0 8px;
+}
+
+.insRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--c-line);
+  font-size: 14px;
+}
+
+.insRowRight {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--c-muted);
+  white-space: nowrap;
+}
+
+.insEmptyNote {
+  font-size: 13.5px;
+  color: var(--c-muted);
+  padding: 10px 0;
+  line-height: 1.55;
+}
+
+.insDotLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 18px;
+  font-size: 11.5px;
+  color: var(--c-subtle);
+}
+
+.legendDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+/* ─── Band 4: Editorial hairline pattern rows ─── */
+.editorialList {
+  border-top: 1px solid var(--c-line-strong);
+}
+
+.editorialRow {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--c-line);
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.edMeta {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-subtle);
+  margin-bottom: 6px;
+}
+
+.edTitle {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.edBody {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--c-ink-2);
+  margin: 0 0 10px;
+}
+
+.edSource {
+  font-size: 12.5px;
+  color: var(--c-subtle);
+}
+
+.disclosure {
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--c-muted);
+}
+
+.disclosure summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--c-ink-2);
+  user-select: none;
+}
+
+.disclosureBody {
+  margin-top: 8px;
+  padding-left: 14px;
+  border-left: 2px solid var(--c-line-strong);
+  line-height: 1.6;
+}
+
+.subSectionLabel {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  margin: 48px 0 12px;
+}
+
+/* ─── Band 5: 10-Year Life Chapters (Apple timeline) ─── */
+.decadeGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 24px;
+}
+
+.decadeItem {
+  appearance: none;
+  border: 0;
+  border-top: 2px solid var(--c-line-strong);
+  background: transparent;
+  padding: 16px 0 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--c-ink);
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.decadeItem:hover {
+  border-top-color: var(--c-ink);
+}
+
+.decadeCurrent {
+  border-top: 2.5px solid var(--c-ink);
+}
+
+.decadeAge {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.decadeYear {
+  font-size: 12px;
+  color: var(--c-subtle);
+  margin-top: 3px;
+}
+
+.decadePalace {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.decadeSiHua {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--c-muted);
+}
+
+/* ─── Band 6: Partnership & Classics two-column editorial ─── */
+.twoColEditorial {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.spouseLead {
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  color: var(--c-ink);
+  margin: 0 0 24px;
+}
+
+.traitRow {
+  padding: 14px 0;
+  border-top: 1px solid var(--c-line);
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--c-ink-2);
+}
+
+.traitKey {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-subtle);
+  margin-bottom: 4px;
+}
+
+.classicEntry {
+  padding: 20px 0;
+  border-top: 1px solid var(--c-line);
+}
+
+.classicMeta {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--c-muted);
+  margin-bottom: 6px;
+}
+
+.classicHanzi {
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: var(--c-ink-2);
+  margin: 0;
+}
+
+/* ─── Footer ─── */
+.footer {
+  background: var(--c-bg);
+  border-top: 1px solid var(--c-line);
+  padding: 40px 0 56px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--c-subtle);
+}
+
+.footer a {
+  color: var(--c-ink-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ─── Responsive: iPad (<= 1024px) ─── */
+@media (max-width: 1024px) {
+  .navLinks {
+    display: none;
+  }
+
+  .castGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .field {
+    border-right: 0;
+    border-bottom: 1px solid var(--c-line);
+    padding: 8px 4px;
+  }
+
+  .castBtn {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-top: 6px;
+  }
+
+  .specRow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .boardLayout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .inspector {
+    position: static;
+  }
+
+  .editorialRow {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .decadeGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .twoColEditorial {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+}
+
+/* ─── Responsive: iPhone & IG/X WebView (<= 640px) ─── */
+@media (max-width: 640px) {
+  .wrap {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+
+  .heroBand {
+    padding: 48px 0 40px;
+  }
+
+  .bandLight,
+  .bandSoft {
+    padding: 52px 0;
+  }
+
+  .castBar {
+    padding: 12px 14px;
+    border-radius: 18px;
+  }
+
+  .castGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .specRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 14px;
+  }
+
+  .board {
+    grid-template-rows: repeat(4, minmax(86px, auto));
+    border-radius: 14px;
+  }
+
+  .cell {
+    padding: 8px 6px 6px;
+  }
+
+  .cellStarName {
+    font-size: 10.5px;
+  }
+
+  .auxMarker,
+  .cellBranch {
+    display: none;
+  }
+
+  .cellPalace {
+    font-size: 9.5px;
+  }
+
+  .cellFoot {
+    margin-top: 6px;
+  }
+
+  .court {
+    padding: 8px 6px;
+  }
+
+  .courtEyebrow,
+  .courtMeta {
+    display: none;
+  }
+
+  .courtTitle {
+    font-size: 12px;
+  }
+
+  .courtSub {
+    font-size: 9.5px;
+  }
+}
